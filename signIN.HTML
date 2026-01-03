@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohan_SignIn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex items-center justify-center h-screen bg-yellow-100 bg-cover bg-center relative overflow-hidden">
+    <!-- Full Page Top SVG -->
+    <svg class="absolute top-0 left-0 w-full h-1/2" viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#FFC107" d="M0,160L48,149.3C96,139,192,117,288,122.7C384,128,480,160,576,165.3C672,171,768,149,864,133.3C960,117,1056,107,1152,128C1248,149,1344,203,1392,229.3L1440,256V0H0Z"></path>
+
+        <g fill="#ffeb3b" stroke="#f57f17" stroke-width="5">
+            <polygon points="200,300 250,270 300,300 300,360 250,390 200,360" />
+            <polygon points="300,300 350,270 400,300 400,360 350,390 300,360" />
+            <polygon points="250,390 300,360 350,390 350,450 300,480 250,450" />
+            <polygon points="350,270 400,240 450,270 450,330 400,360 350,330" />
+            <polygon points="400,360 450,330 500,360 500,420 450,450 400,420" />
+            <polygon points="450,270 500,240 550,270 550,330 500,360 450,330" />
+        </g>
+
+    </svg>
+    
+    <div class="w-full max-w-md p-8 bg-white shadow-md rounded-lg border-2 border-yellow-400 text-center relative z-10">
+        <img src="images/ICON.jpg" alt="Mohan Honey Logo" class="mx-auto w-20 h-20 mb-4">
+        <h2 class="text-2xl font-bold text-center text-yellow-700">Mohan Honey Sign In</h2>
+        <form class="mt-6">
+            <div>
+                <label class="block text-yellow-700 text-start">Email</label>
+                <input type="email" class="w-full px-4 py-2 mt-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Enter your email" required>
+            </div>
+            <div class="mt-4">
+                <label class="block text-yellow-700 text-start">Password</label>
+                <input type="password" class="w-full px-4 py-2 mt-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="w-full px-4 py-2 mt-6 font-bold text-white bg-yellow-500 rounded-lg hover:bg-yellow-600">Sign In</button>
+        </form>
+        <p class="mt-4 text-sm text-center text-yellow-600">Don't have an account? <a href="#" class="text-yellow-500 hover:underline">Sign up</a></p>
+    </div>
+    
+    <!-- Full Page Bottom SVG -->
+    <svg class="absolute bottom-0 left-0 w-full h-1/2" viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#FFC107" d="M0,288L48,256C96,224,192,160,288,138.7C384,117,480,139,576,144C672,149,768,171,864,181.3C960,192,1056,192,1152,181.3C1248,171,1344,149,1392,138.7L1440,128V320H0Z"></path>
+    </svg>
+</body>
+</html>

@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+
+<!-- Add Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+    body {
+        background-image: url('images/BackGround/bg-.jpg'); /* Replace with your image path */
+        background-attachment: fixed;
+        background-size: cover; /* Ensures the image covers the entire viewport */
+        background-position: center; /* Centers the background image */
+        background-repeat: no-repeat; /* Prevents repeating the image */
+        height: 100vh; /* Ensures the body takes up the full viewport height */
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: #04015dda;
+    }
+/* font */
+    a{
+       font-family: 'Times New Roman', Times, serif;
+    }
+    h2{
+        font-family:Arial, Helvetica, sans-serif;
+        font-size:larger;
+        font-weight: 900;
+    }
+    p{
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+
+ /* Header Hover underline  */
+    .hover-underline {
+        text-decoration: none;
+        position: relative;
+    }
+
+    .hover-underline::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        background-color: #176d02;
+        left: 0;
+        bottom: -2px;
+        transition: width 0.3s ease-in-out;
+    }
+
+    .hover-underline:hover::after {
+        width: 100%;
+    }
+/* Banner Section */
+        .hidden {
+            display: none;
+        }
+        .visible {
+            display: block;
+        }
+/* Hexagon Container */
+        .hexagon {
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            overflow: hidden;
+        }
+/*Gallery Circle Container*/
+        .circle {
+            width: 250px;
+            height: 250px;
+            background: #fef3c7; /* Light yellow background for the circle */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 70%;
+            overflow: hidden;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+/*Gallery Hover Effect circle */
+        .circle:hover {
+            transform: scale(1.1);
+        }
+
+/*Gallery Circle Image */
+        .circle-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body class="p-1">
+<!-- Header -->
+    <header class="flex items-center justify-between py-4" style="background: linear-gradient(to bottom, #D9AF53,#F6E99F);">
+
+        <!-- Logo -->
+        <a href="#logo" class="pl-4">
+            <img src="images/Our Products/honey.jfif" alt="logo" class="w-12 h-12 rounded-full border-2 border-amber-800">
+        </a>
+        <!-- Navigation -->
+        <nav>
+            <ul class="flex space-x-8 font-bold font-sans" style="font-size: 19px; color: #a6310d;">
+                <li>
+                    <a href="#" class="hover-underline">Home</a>
+                </li>
+                <li>
+                    <a href="#" class="hover-underline">Products</a>
+                </li>
+                <li>
+                    <a href="About.HTML" class="hover-underline">About</a>
+                </li>
+                <li>
+                    <a href="#" class="hover-underline">Contact Us</a>
+                </li>
+            </ul>            
+        </nav>
+        <!-- User, Cart & Wishlist Icons -->
+        <div class="flex space-x-4 pr-4">
+            <a href="#" aria-label="Wishlist">
+                <img src="images/wishlist.jfif" alt="Wishlist Icon" class="w-12 h-12 rounded-full border-2 border-amber-800">
+            </a>
+            <a href="#" aria-label="Cart">
+                <img src="images/cart.jfif" alt="Cart Icon" class="w-12 h-12 rounded-full border-2 border-amber-800">
+            </a>
+            <a href="#" aria-label="User">
+                <img src="images/user.jfif" alt="User Icon" class="w-12 h-12 rounded-full border-2 border-amber-800">
+            </a>
+        </div>
+    </header>
+
+<!-- Offer Section -->
+    <section class="flex justify-center items-center w-full bg-gray-100 text-black">
+    <!-- Offer 1 -->
+        <a href="#" class="relative flex-shrink-0 w-1/3 h-full p-4 flex items-center justify-center text-center text-lg font-semibold text-4xl bg-cover bg-center bg-no-repeat hover:bg-[#D9AF53] hover:text-green-800 hover:scale-105 hover:opacity-80 transition-all duration-300 hover:rounded-lg"
+            style="background-image: url('Honey_Web/images/wishlist.jfif');">
+            Buy ₹2000+ & Get 5% Discount!
+        </a>
+    <!-- Offer 2 -->
+        <a href="#" class="relative flex-shrink-0 w-1/3 h-full p-4 flex items-center justify-center text-center text-lg font-semibold text-4xl bg-cover bg-center bg-no-repeat hover:bg-[#a6310d] hover:scale-105 hover:text-white hover:opacity-80 transition-all duration-300 hover:rounded-lg"
+            style="background-image: url('Honey_Web\images\wishlist.jfif');">
+            Spend ₹3500+ Get free delivery
+        </a>
+    <!-- Offer 3 -->
+        <a href="#" class="relative flex-shrink-0 w-1/3 h-full p-4 flex items-center justify-center text-center text-lg font-semibold text-4xl bg-cover bg-center bg-no-repeat hover:bg-black hover:scale-105 hover:text-white hover:rounded-lg hover:opacity-80 transition-all duration-300"
+            style="background-image: url('Honey_Web\images\wishlist.jfif');">
+            Buy ₹5000+ & Get 20% Discount
+        </a>
+    </section>
+
+<!-- Banner Section -->
+<section class="relative h-screen p-5">
+    <div class="absolute inset-0 flex items-center">
+        <!-- Left Arrow -->
+        <button id="prev" class="absolute left-5 z-10 bg-white p-3 rounded-full text-black hover:bg-opacity-80 transition">
+            &#10094;
+        </button>
+
+        <div class="w-full h-full relative">
+            <img src="images/banner/08__15 x 4 copy.jpg" alt="Banner 1" class="banner w-full h-full visible">
+            <img src="images/banner/2.Dry Fruits.png" alt="Banner 2" class="banner w-full h-full hidden">
+            <img src="images/banner/Amla.png" alt="Banner 3" class="banner w-full h-full hidden">
+        </div>
+
+        <!-- Right Arrow -->
+        <button id="next" class="absolute right-5 z-10 bg-white p-3 rounded-full text-black hover:bg-opacity-80 transition">
+            &#10095;
+        </button>
+    </div>
+</section>
+
+<!--script Banner-->
+<script>
+    const banners = document.querySelectorAll('.banner');
+    let current = 0;
+
+    const updateBannerVisibility = () => {
+        banners.forEach((banner, index) => {
+            banner.classList.toggle('visible', index === current);
+            banner.classList.toggle('hidden', index !== current);
+        });
+    };
+
+    const showNext = () => {
+        current = (current + 1) % banners.length;
+        updateBannerVisibility();
+    };
+
+    const showPrev = () => {
+        current = (current - 1 + banners.length) % banners.length;
+        updateBannerVisibility();
+    };
+
+    document.getElementById('next').addEventListener('click', showNext);
+    document.getElementById('prev').addEventListener('click', showPrev);
+
+    // Auto-rotate banners every 3 seconds
+    setInterval(showNext, 3000);
+</script>
+
+<!-- Why Section -->
+    <section class="relative p-5 rounded-lg bg-cover bg-center">
+
+         <!-- Bordered Content Box with Merged Title and Border -->
+         <div class="relative py-5 p-2 bg-white border-4 border-black rounded-3xl shadow-lg max-w-6xl mx-auto mt-8">   
+
+            <h2 class="text-5xl font-semibold text-red-500 text-center p-5 font-serif">Why We?</h2>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3 p-2">
+
+                    <a href="#" aria-label="Learn more about our beetroot products">
+                        <img src="images/experience.jpg" alt="experience" class="w-40 h-40 object-cover rounded-full shadow-lg hover:scale-105 transition-transform">
+                    </a>
+
+                    <a href="#" aria-label="Explore our shopping experience">
+                        <img src="images/natural.jpg" alt="natural" class="w-40 h-40 object-cover rounded-full shadow-lg hover:scale-105 transition-transform">
+                    </a>
+
+                    <a href="#" aria-label="More on our organic beetroot">
+                        <img src="images/test.jpg" alt="test" class="w-40 h-40 object-cover rounded-full shadow-lg hover:scale-105 transition-transform">
+                    </a>
+
+                    <a href="#" aria-label="More on our organic beetroot">
+                        <img src="images/ISO.jpg" alt="ISO" class="w-40 h-40 object-cover rounded-full shadow-lg hover:scale-105 transition-transform">
+                    </a>
+
+                    <a href="#" aria-label="More on our organic beetroot">
+                        <img src="images/NHB.jpg" alt="NHB" class="w-40 h-40 object-cover rounded-full shadow-lg hover:scale-105 transition-transform">
+                    </a>
+                </div>
+         </div>        
+    </section>
+
+<!-- Product Section -->
+    <section class="py-2">
+        <h2 class="text-5xl text-center italic p-3">Our Products</h2>
+        <div class="grid grid-cols-5 gap-3 p-3">
+    
+<!-- Product 1 -->
+<div class="flex flex-col items-center">
+    <!-- Product Card -->
+    <div class="group relative block border border-gray-200 bg-gray-200 rounded-lg shadow-lg overflow-hidden p-1">
+        <a href="#" class="block">
+            <img src="images/Our Products/beetroot.jpg" alt="Beetroot" 
+            class="w-full h-56 rounded-lg object-cover shadow-xl transition-transform transform group-hover:scale-105 group-hover:shadow-2xl">
+            <!-- Wishlist Icon -->
+            <button class="absolute top-2 right-2 bg-black bg-opacity-85 p-2 rounded-full text-white">
+                ❤️
+            </button>
+        </a>
+
+        <!-- Product Name -->
+        <div class="text-center text-xl font-bold">
+            Beetroot
+        </div>
+
+        <!-- Benefit Text -->
+        <div class="text-left">
+            <p class="text-lg font-semibold">🥕 Boosts Vision:</p>
+            <p class="text-sm">Carrots are rich in beta-carotene, which improves eye health and vision.</p>
+        </div>
+    </div>
+
+    <!-- Buttons Outside -->
+    <div class="mt-3 flex gap-3">
+        <button aria-label="Buy Now" 
+            class="bg-red-500 text-white py-2 px-4 rounded-md focus:ring-2 focus:ring-green-300 hover:bg-red-600 transition-all">
+            Buy Now
+        </button>
+        <button aria-label="Add to Cart" 
+            class="bg-yellow-400 text-black py-2 px-4 rounded-md focus:ring-2 focus:ring-blue-300 hover:bg-yellow-500 transition-all">
+            Add to Cart
+        </button>
+    </div>
+</div>
+               
+<!-- Product 2 -->
+<div class="flex flex-col items-center">
+    <!-- Product Card -->
+    <div class="group relative block border border-gray-200 bg-gray-200 rounded-lg shadow-lg overflow-hidden p-1">
+        <a href="#" class="block">
+            <img src="images/Our Products/carrot.jpg" alt="Carrot" 
+                 class="w-full h-56 rounded-lg object-cover shadow-xl transition-transform transform group-hover:scale-105 group-hover:shadow-2xl">
+            <!-- Wishlist Icon -->
+            <button class="absolute top-2 right-2 bg-black bg-opacity-85 p-2 rounded-full text-white">
+                ❤️
+            </button>
+        </a>
+
+        <!-- Product Name -->
+        <div class="text-center text-xl font-bold">
+            Carrot
+        </div>
+
+        <!-- Benefit Text -->
+        <div class="p-1 text-left">
+            <p class="text-lg font-semibold">🥕 Boosts Vision:</p>
+            <p class="text-sm">Carrots are rich in beta-carotene, which improves eye health and vision.</p>
+        </div>
+    </div>
+
+    <!-- Buttons Outside -->
+    <div class="mt-3 flex gap-3">
+        <button aria-label="Buy Now" 
+            class="bg-red-500 text-white py-2 px-4 rounded-md focus:ring-2 focus:ring-green-300 hover:bg-red-600 transition-all">
+            Buy Now
+        </button>
+        <button aria-label="Add to Cart" 
+            class="bg-yellow-400 text-black py-2 px-4 rounded-md focus:ring-2 focus:ring-blue-300 hover:bg-yellow-500 transition-all">
+            Add to Cart
+        </button>
+    </div>
+</div>
+           
+<!-- Product 3 -->   
+<div class="flex flex-col items-center">
+    <!-- Product Card -->
+    <div class="group relative block border border-gray-200 bg-gray-200 rounded-lg shadow-lg overflow-hidden p-1">
+        <a href="#" class="block">
+            <img src="images/Our Products/carrot.jpg" alt="Carrot" 
+                 class="w-full h-56 rounded-lg object-cover shadow-xl transition-transform transform group-hover:scale-105 group-hover:shadow-2xl">
+            <!-- Wishlist Icon -->
+            <button class="absolute top-2 right-2 bg-black bg-opacity-85 p-2 rounded-full text-white">
+                ❤️
+            </button>
+        </a>
+
+        <!-- Product Name -->
+        <div class="text-center py-1 text-xl font-bold">
+            Carrot
+        </div>
+
+        <!-- Benefit Text -->
+        <div class="p-1 text-left">
+            <p class="text-lg font-semibold">🥕 Boosts Vision:</p>
+            <p class="text-sm">Carrots are rich in beta-carotene, which improves eye health and vision.</p>
+        </div>
+    </div>
+
+    <!-- Buttons Outside -->
+    <div class="mt-3 flex gap-3">
+        <button aria-label="Buy Now" 
+            class="bg-red-500 text-white py-2 px-4 rounded-md focus:ring-2 focus:ring-green-300 hover:bg-red-600 transition-all">
+            Buy Now
+        </button>
+        <button aria-label="Add to Cart" 
+            class="bg-yellow-400 text-black py-2 px-4 rounded-md focus:ring-2 focus:ring-blue-300 hover:bg-yellow-500 transition-all">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+    <!-- Product 4 -->
+        <div class="group relative block border border-gray-200 bg-gray-200 rounded-lg shadow-lg overflow-hidden">
+            <a href="#" class="block">
+              <img src="images/Our Products/Garlic.jpg" alt="Garlic" 
+                   class="w-full h-auto rounded-lg object-cover shadow-xl transition-transform transform group-hover:scale-105 group-hover:shadow-2xl">
+              
+              <!-- Wishlist Icon -->
+              <button class="absolute top-2 right-2 bg-black bg-opacity-85 p-1 rounded-full text-white transition-all duration-300 hover:bg-white hover:text-black">
+                ❤️
+              </button>
+            </a>
+
+            <!-- Product Name -->
+            <div class="text-center py-2 text-lg font-bold">
+                Garlic
+            </div>
+          
+            <!-- Benefit Text -->
+            <div class="p-1 text-left">
+              <p class="text-lg font-semibold">🧄 Boosts Immunity:</p>
+              <p class="text-sm">Garlic contains allicin, which helps fight infections and improves immunity.</p>
+            </div>
+          
+            <!-- Buttons -->
+            <div class="flex justify-between px-3 pb-3 gap-1 mt-2">
+              <button aria-label="Buy Now" class="bg-red-500 text-white py-1 px-3 rounded-md hover:bg-green-600 transition-transform hover:scale-105 focus:ring-2 focus:ring-green-300">
+                Buy Now
+              </button>
+              <button aria-label="Add to Cart" class="bg-yellow-400 text-black py-1 px-3 rounded-md hover:bg-blue-600 transition-transform hover:scale-105 focus:ring-2 focus:ring-blue-300">
+                Add to Cart
+              </button>
+            </div>
+        </div>
+
+    <!-- Product 5 -->
+        <div class="group relative block border border-gray-200 bg-gray-400 rounded-lg shadow-lg overflow-hidden">
+        
+            <a href="#" class="block">
+                <img src="images/Our Products/Ginger.jpg" alt="Ginger" 
+                class="w-full h-auto rounded-lg object-cover shadow-xl transition-transform transform group-hover:scale-105 group-hover:shadow-2xl">
+                
+                <!-- Wishlist Icon -->
+                <button class="absolute top-2 right-2 bg-black bg-opacity-85 p-1 rounded-full text-white transition-all duration-300 hover:bg-white hover:text-black">
+                    ❤️
+                </button>
+            </a>
+
+            <!-- Product Name -->
+            <div class="text-center py-2 text-lg font-bold">
+                Ginger
+            </div>
+
+            <!-- Benefit Text -->
+            <div class="p-1 text-left">
+                <p class="text-lg font-semibold">🫚 Aids Digestion:</p>
+                <p class="text-sm">Ginger helps reduce nausea and supports a healthy digestive system.</p>
+            </div>
+        
+            <!-- Buttons -->
+            <div class="flex justify-between px-3 pb-3 gap-1 mt-2">
+                <button aria-label="Buy Now" class="bg-red-500 text-white py-1 px-3 rounded-md hover:bg-green-600 transition-transform hover:scale-105 focus:ring-2 focus:ring-green-300">
+                    Buy Now
+                </button>
+                <button aria-label="Add to Cart" class="bg-yellow-400 text-black py-1 px-3 rounded-md hover:bg-blue-600 transition-transform hover:scale-105 focus:ring-2 focus:ring-blue-300">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+    <!-- Product 6 -->
+        <div class="group relative block border border-gray-200 bg-gray-400 rounded-lg shadow-lg overflow-hidden">
+        
+            <a href="#" class="block">
+                <img src="images/Our Products/honey bolw.jfif" alt="Honey Bowl" 
+                class="w-full h-auto rounded-lg object-cover shadow-xl transition-transform transform group-hover:scale-105 group-hover:shadow-2xl">
+        
+                <!-- Wishlist Icon -->
+                <button class="absolute top-3 right-3 bg-black bg-opacity-85 p-1 rounded-full text-white transition-all duration-300 hover:bg-white hover:text-black shadow-md">
+                    ❤️
+                </button>
+            </a>
+
+            <!-- Product Name -->
+            <div class="text-center py-2 text-lg font-bold">
+                Honey Bowl
+            </div>
+
+            <!-- Benefit Text at Bottom -->
+            <div class="p-1 text-left">
+                <p class="text-lg font-semibold">🍯 Natural Sweetener:</p>
+                <p class="text-sm">A healthier alternative to sugar with antibacterial properties.</p>
+            </div>
+        
+            <!-- Buttons -->
+            <div class="flex justify-between px-3 pb-3 gap-1 mt-2">
+                <button aria-label="Buy Now" class="bg-red-500 text-white py-1 px-3 rounded-md hover:bg-green-600 transition-transform hover:scale-105 focus:ring-2 focus:ring-green-300">
+                    Buy Now
+                </button>
+                <button aria-label="Add to Cart" class="bg-yellow-400 text-black py-1 px-3 rounded-md hover:bg-blue-600 transition-transform hover:scale-105 focus:ring-2 focus:ring-blue-300">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+           
+        <!-- Product 7 -->
+        <div class="group relative block border border-gray-200 bg-gray-400 rounded-lg shadow-lg overflow-hidden">
+                    
+            <a href="#" class="relative block">
+                <img src="images/Our Products/rose.jpg" alt="Rose" 
+                    class="w-full h-auto rounded-lg object-cover shadow-xl transition-transform transform group-hover:scale-105 group-hover:shadow-2xl">
+                            
+                <!-- Wishlist Icon -->
+                <button class="absolute top-3 right-3 bg-black bg-opacity-85 p-1 rounded-full transition-all duration-300 hover:bg-white hover:text-black shadow-md">
+                    ❤️
+                </button>
+            </a>
+
+            <!-- Product Name -->
+            <div class="text-center py-2 text-lg font-bold">
+                Rose
+            </div>
+                    
+            <!-- Benefit Text at Bottom -->
+            <div class="p-1 text-left">
+                <p class="text-lg font-semibold">🌹 Skin Benefits:</p>
+                <p class="text-sm">Rose helps rejuvenate skin, soothes irritation, and reduces stress.</p>
+            </div>
+               
+            <!-- Buttons -->
+            <div class="flex justify-between gap-2 px-3 pb-3 gap-1 mt-4">
+                <button aria-label="Buy Now" class="bg-red-500 text-white py-1 px-2 rounded-md hover:bg-green-600 transition-all transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-green-300">
+                    Buy Now
+                </button>
+                <button aria-label="Add to Cart" class="bg-yellow-400 text-black py-1 px-2 rounded-md hover:bg-blue-600 transition-all transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+                     
+        <!-- Product 8 -->
+        <div class="group relative block border border-gray-200 bg-gray-400 rounded-lg shadow-lg overflow-hidden">
+                
+            <a href="#" class="relative block">
+                <img src="images/Our Products/mango.jpg" alt="Mango" 
+                class="w-full h-auto rounded-lg object-cover shadow-xl transition-transform transform group-hover:scale-105 group-hover:shadow-2xl">
+                
+                <!-- Wishlist Icon -->
+                <button class="absolute top-3 right-3 bg-black bg-opacity-85 p-1 rounded-full transition-all duration-300 hover:bg-white hover:text-black shadow-md">
+                    ❤️
+                </button>
+            </a>
+
+            <!-- Product Name -->
+            <div class="text-center py-2 text-lg font-bold">
+                Mango
+            </div>
+                                    
+            <!-- Benefit Text at Bottom -->
+            <div class="p-1 text-left">
+                <p class="text-lg font-semibold">🥭 Rich in Vitamin C:</p>
+                <p class="text-sm text-center">Mangoes boost immunity, improve digestion, and support healthy skin.</p>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex justify-between gap-2 px-3 pb-3 gap-1 mt-4">
+                <button aria-label="Buy Now" class="bg-red-500 text-white py-1 px-2 rounded-md hover:bg-green-600 transition-all transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-green-300">
+                    Buy Now
+                </button>
+                <button aria-label="Add to Cart" class="bg-yellow-400 text-black py-1 px-2 rounded-md hover:bg-blue-600 transition-all transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                    Add to Cart
+                </button>
+                    </div>
+        </div>
+            
+        <!-- Product 9 -->
+        <div class="group relative block border border-gray-200 bg-gray-400 rounded-lg shadow-lg overflow-hidden">               
+            <a href="#" class="block">
+                <img src="images/Our Products/carrot.jpg" alt="Carrot" 
+                class="w-full h-full rounded-lg object-cover shadow-xl transition-transform transform group-hover:scale-105 group-hover:shadow-2xl">
+                
+                <!-- Wishlist Icon -->
+                <button class="absolute top-2 right-2 bg-black bg-opacity-85 p-1 rounded-full text-white">
+                    ❤️
+                </button>
+            </a>
+
+            <!-- Product Name -->
+            <div class="text-center py-2 text-lg font-bold">
+                Carrot
+            </div>
+        
+            <!--Benefit Text -->
+            <div class="p-1 text-left">
+                <p class="text-lg font-semibold">🥕 Boosts Vision:</p>
+                <p class="text-sm">Carrots are rich in beta-carotene, which improves eye health and vision.</p>
+            </div>
+        
+            <!-- Action Buttons -->
+            <div class="flex justify-between px-3 pb-3 gap-1 mt-2">
+                <button aria-label="Buy Now" class="bg-red-500 text-white py-1 px-3 rounded-md focus:ring-2 focus:ring-green-300">
+                    Buy Now
+                </button>
+                <button aria-label="Add to Cart" class="bg-yellow-400 text-black py-1 px-3 rounded-md focus:ring-2 focus:ring-blue-300">
+                    Add to Cart
+                </button>
+            </div>
+        </div>    
+
+        <!-- Product 10 -->
+        <div class="group relative block border border-gray-200 bg-gray-400 rounded-lg shadow-lg overflow-hidden">
+            <a href="#" class="block">
+              <img src="images/Our Products/beetroot.jpg" alt="Beetroot" 
+                   class="w-full h-full rounded-lg object-cover shadow-xl transition-transform transform group-hover:scale-105 group-hover:shadow-2xl">
+              <!-- Wishlist Icon -->
+              <button class="absolute top-2 right-2 bg-black bg-opacity-85 p-1 rounded-full text-white">
+                ❤️
+              </button>
+            </a>
+            
+            <!-- Product Name -->
+            <div class="text-center py-2 text-lg font-bold">
+              Beetroot
+            </div>
+            
+            <!-- Benefit Text -->
+            <div class="p-1 text-left">
+              <p class="text-lg font-semibold">🥕 Boosts Vision:</p>
+              <p class="text-sm">Carrots are rich in beta-carotene, which improves eye health and vision.</p>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="flex justify-between px-3 pb-3 gap-1 mt-2">
+              <button aria-label="Buy Now" class="bg-red-500 text-white py-1 px-3 rounded-md focus:ring-2 focus:ring-green-300">
+                Buy Now
+              </button>
+              <button aria-label="Add to Cart" class="bg-yellow-400 text-black py-1 px-3 rounded-md focus:ring-2 focus:ring-blue-300">
+                Add to Cart
+              </button>
+            </div>
+        </div>
+        </div>
+    </section>
+
+<!-- About Section -->
+    <div class="px-5 py-10 bg-gradient-to-b from-white to-[#000000] rounded-lg">
+        <a href="about.html" class="block">
+        <h2 class="text-5xl italic justify-end items-end font-semibold text-green-900 p-3">About Us</h2>
+        
+            <section class="flex flex-col md:flex-row place-items-center gap-3">
+                <!-- Image -->
+                    <div class="flex justify-center items-center w-2/3">
+                        <img src="images/Our Products/honey.jfif" alt="About Us-Honey" class="w-40 h-40 object-cover rounded-lg shadow-lg">
+                    </div>
+
+                <!-- Text Content -->
+                    <div class="text-[#ffffff]">
+                        <p class="list-disc list-inside leading-relaxed text-white font-Pacifico">
+                            At Pure Honey, we are dedicated to delivering nature's purest gift-honey.Driven by a passion for sustainable beekeeping
+                            and a commitment to quality, we collaborate with skilled beekeepers to bring you honey that embodies love, care, and
+                            authenticity in every jar.
+
+                            By partnering with skilled beekeepers and prioritizing sustainable practices, we provide high-quality honey that
+                            embodies authenticity and care. 
+
+                            Our commitment to bee health, environmental responsibility, and ethical sourcing is at the core of everything we do.
+
+                            Through community engagement and collaborations with organizations focused on bee health, we ensure our honey supports
+                            both nature and local communities.
+
+                            Our mission is to deliver pure honey while promoting sustainability and community well-being.
+                        </p>
+                    </div>    
+            </section>
+        </a>
+    </div>
+
+<!--Gallery Section-->
+    <section class="p-5">
+        <h2 class="text-5xl mb-4 justify-center text-start p-3">Our Gallery</h2>
+        <div class="grid grid-cols-3 gap-3 place-items-center">
+            <!-- Product 1 -->
+            <div class="circle">
+                <img src="images/Gallery images/IMG20241125180518.jpg" alt="Product 1" class="circle-img">
+            </div>
+            <!-- Product 2 -->
+            <div class="circle">
+                <img src="images/Gallery images/IMG20241126091123.jpg" alt="Product 2" class="circle-img">
+            </div>
+            <!-- Product 3 -->
+            <div class="circle">
+                <img src="images/Gallery images/IMG_20191102_150200.jpg" alt="Product 3" class="circle-img">
+            </div>
+            <!-- Product 4 -->
+            <div class="circle">
+                <img src="images/Gallery images/IMG_20210203_103440.jpg" alt="Product 4" class="circle-img">
+            </div>
+            <!-- Product 5 -->
+            <div class="circle">
+                <img src="images/Gallery images/IMG_20210327_102337.jpg" alt="Product 5" class="circle-img">
+            </div>
+            <!-- Product 6 -->
+            <div class="circle">
+                <img src="images/Gallery images/IMG_20191122_101618.jpg" alt="Product 6" class="circle-img">
+            </div>
+        </div>
+    </section>
+
+<!-- Video Section -->
+    <section class="flex justify-center items-center w-full min-h-screen h-max p-4">
+        <div class="shadow-md rounded-lg w-full max-w-5xl bg-gray-100">
+            <!-- Tabs -->
+            <div class="flex border-b justify-center gap-1">
+                <button id="tab-description" class="tab-button rounded-lg py-2 px-4 font-semibold hover:text-black hover:bg-yellow-500" onclick="openTab('description')">
+                    DESCRIPTION
+                </button>
+                <button id="tab-specifications" class="tab-button rounded-lg py-2 px-4 hover:text-black hover:bg-yellow-500 transition" onclick="openTab('specifications')">
+                    SPECIFICATIONS
+                </button>
+                <button id="tab-reviews" class="tab-button rounded-lg py-2 px-4 hover:text-black hover:bg-yellow-500 transition" onclick="openTab('reviews')">
+                    REVIEWS
+                </button>
+            </div>
+
+            <!-- Description Section -->
+            <div id="content-description" class="tab-content p-6 flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-6">
+                <iframe 
+                    class="w-full md:w-3/5 h-64 md:h-80 rounded-lg shadow-lg transition-transform duration-300 transform hover:scale-105 hover:shadow-2xl"
+                    src="https://www.youtube.com/embed/Qa4sVhdwGqs"
+                    title="Our Process - Video 1"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    allowfullscreen>
+                </iframe>
+
+                <div class="md:w-2/5">
+                    <ul class="space-y-2 text-gray-700">
+                        <li>✔ Exceptuer sint occaecat cupidatat non</li>
+                        <li>✔ Sunt in culpa qui officia deserunt</li>
+                        <li>✔ Ut enim ad minim veniam</li>
+                        <li>✔ Quis nostrud exercitation ullamco</li>
+                        <li>✔ Laboris nisi ut aliquip ex ea commodo</li>
+                        <li>✔ Duis aute irure dolor in reprehenderit</li>
+                        <li>✔ Voluptate velit esse cillum dolore eu fugiat nulla pariatur</li>
+                    </ul>
+                    <button class="mt-4 bg-yellow-500 text-white px-3 py-1 rounded-md hover:bg-yellow-600 transition text-sm">
+                        LEARN MORE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Specifications Section -->
+            <div id="content-specifications" class="tab-content hidden p-6 flex flex-col md:flex-row gap-6">
+                <iframe
+                    class="w-full md:w-3/5 h-64 md:h-80 rounded-lg shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-2xl"
+                    src="https://www.youtube.com/embed/Qa4sVhdwGqs"
+                    title="Our Process - Video 1"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    allowfullscreen>
+                </iframe>
+
+                <div class="md:w-2/5">
+                    <ul class="space-y-2 text-gray-700 text-xs md:text-sm">
+                        <li>✔ Comprehensive feedback</li>
+                        <li>✔ Real-world insights</li>
+                        <li>✔ Honest user experiences</li>
+                        <li>✔ Ratings & recommendations</li>
+                        <li>✔ Verified testimonials</li>
+                    </ul>
+                    <button class="mt-4 bg-yellow-500 text-white px-3 py-1 rounded-md hover:bg-yellow-600 transition text-sm">
+                        LEARN MORE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <div id="content-reviews" class="tab-content hidden p-6 flex flex-col md:flex-row gap-6">
+                <iframe 
+                    class="w-full md:w-3/5 h-64 md:h-80 rounded-lg shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-2xl"
+                    src="https://www.youtube.com/embed/Qa4sVhdwGqs"
+                    title="Our Process - Video 1"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    allowfullscreen>
+                </iframe>
+
+                <div class="md:w-2/5">
+                    <ul class="space-y-2 text-gray-700 text-sm">
+                        <li>✔ Comprehensive customer feedback</li>
+                        <li>✔ Real-world performance insights</li>
+                        <li>✔ Honest user experiences</li>
+                        <li>✔ Ratings and recommendations</li>
+                        <li>✔ Verified testimonials</li>
+                    </ul>
+                    <button class="mt-4 bg-yellow-500 text-white px-3 py-1 rounded-md hover:bg-yellow-600 transition text-sm">
+                        LEARN MORE
+                    </button>
+                </div>
+            </div>        
+
+        </div>
+    </section>
+
+    <script>
+        function openTab(tabName) {
+            // Hide all content sections
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+
+            // Remove active styles from all tabs
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('text-gray-900', 'border-b-2', 'border-gray-900', 'font-semibold');
+                button.classList.add('text-gray-500');
+            });
+
+            // Show selected content and highlight the active tab
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabName}`).classList.add('text-gray-900', 'border-b-2', 'border-gray-900', 'font-semibold');
+        }
+    </script>
+
+<!-- User Review Section -->
+    <section class="py-5 p-3">
+        <h2 class="text-4xl font-semibold text-center mb-8">Our Customer's Reviews</h2>
+    
+        <div id="reviews-container" class="flex overflow-x-auto space-x-4 p-2 scroll-smooth scrollbar-hide">
+            <!-- Review 1 -->
+            <div class="review bg-white p-4 rounded-lg shadow-lg text-center border border-gray-200 flex items-center min-w-[350px]">
+                <div class="w-3/4 pr-3">
+                    <div class="flex items-center pl-8">
+                        <img src="images/user review.jpeg" alt="Ravi Kumar" class="w-12 h-12 mr-4">
+                        <p class="font-bold text-xl text-gray-900">Ravi Kumar</p>
+                    </div>
+                    <p class="text-sm text-gray-900 text-center pl-16">Warangal</p>
+                    <p class="text-lg italic text-gray-700 p-4">
+                        <span class="text-5xl font-bold text-green-900">“</span>
+                        Mohan’s Honey has a smooth texture and a natural sweetness that works well in my tea.
+                    </p>
+                </div>  
+                <div class="w-[2px] h-24 bg-yellow-500"></div>
+                <div class="w-1/4 flex flex-col h-full justify-start">
+                    <p class="text-yellow-500">⭐⭐⭐</p>
+                    <p class="mt-auto mb-auto font-bold text-blue-800">Very Good Quality</p>
+                </div>         
+            </div>
+            <!-- Review 2 -->
+            <div class="review bg-white p-4 rounded-lg shadow-lg text-center border border-gray-200 flex items-center min-w-[350px]">
+                <div class="w-3/4 pr-3">
+                    <div class="flex items-center pl-8">
+                        <img src="images/user review.jpeg" alt="Ravi Kumar" class="w-12 h-12 mr-4">
+                        <p class="font-bold text-xl text-gray-900">Ravi Kumar</p>
+                    </div>
+                    <p class="text-sm text-gray-900 text-center pl-16">Warangal</p>
+                    <p class="text-lg italic text-gray-700 p-4">
+                        <span class="text-5xl font-bold text-green-900">“</span>
+                        Mohan’s Honey has a smooth texture and a natural sweetness that works well in my tea.
+                    </p>
+                </div>  
+                <div class="w-[2px] h-24 bg-yellow-500"></div>
+                <div class="w-1/4 flex flex-col h-full justify-start">
+                    <p class="text-yellow-500">⭐⭐⭐</p>
+                    <p class="mt-auto mb-auto font-bold text-blue-800">Very Good Quality</p>
+                </div>         
+            </div>
+            <!-- Review 3 -->
+            <div class="review bg-white p-4 rounded-lg shadow-lg text-center border border-gray-200 flex items-center min-w-[350px]">
+                <div class="w-3/4 pr-3">
+                    <div class="flex items-center pl-8">
+                        <img src="images/user review.jpeg" alt="Ravi Kumar" class="w-12 h-12 mr-4">
+                        <p class="font-bold text-xl text-gray-900">Ravi Kumar</p>
+                    </div>
+                    <p class="text-sm text-gray-900 text-center pl-16">Warangal</p>
+                    <p class="text-lg italic text-gray-700 p-4">
+                        <span class="text-5xl font-bold text-green-900">“</span>
+                        Mohan’s Honey has a smooth texture and a natural sweetness that works well in my tea.
+                    </p>
+                </div>  
+                <div class="w-[2px] h-24 bg-yellow-500"></div>
+                <div class="w-1/4 flex flex-col h-full justify-start">
+                    <p class="text-yellow-500">⭐⭐⭐</p>
+                    <p class="mt-auto mb-auto font-bold text-blue-800">Very Good Quality</p>
+                </div>         
+            </div>
+            <!-- Review 4 -->
+            <div class="review bg-white p-4 rounded-lg shadow-lg text-center border border-gray-200 flex items-center min-w-[350px]">
+                <div class="w-3/4 pr-3">
+                    <div class="flex items-center pl-8">
+                        <img src="images/user review.jpeg" alt="Ravi Kumar" class="w-12 h-12 mr-4">
+                        <p class="font-bold text-xl text-gray-900">Ravi Kumar</p>
+                    </div>
+                    <p class="text-sm text-gray-900 text-center pl-16">Warangal</p>
+                    <p class="text-lg italic text-gray-700 p-4">
+                        <span class="text-5xl font-bold text-green-900">“</span>
+                        Mohan’s Honey has a smooth texture and a natural sweetness that works well in my tea.
+                    </p>
+                </div>  
+                <div class="w-[2px] h-24 bg-yellow-500"></div>
+                <div class="w-1/4 flex flex-col h-full justify-start">
+                    <p class="text-yellow-500">⭐⭐⭐</p>
+                    <p class="mt-auto mb-auto font-bold text-blue-800">Very Good Quality</p>
+                </div>         
+            </div>
+            <!-- Review 5 -->
+            <div class="review bg-white p-4 rounded-lg shadow-lg text-center border border-gray-200 flex items-center min-w-[350px]">
+                <div class="w-3/4 pr-3">
+                    <div class="flex items-center pl-8">
+                        <img src="images/user review.jpeg" alt="Ravi Kumar" class="w-12 h-12 mr-4">
+                        <p class="font-bold text-xl text-gray-900">Ravi Kumar</p>
+                    </div>
+                    <p class="text-sm text-gray-900 text-center pl-16">Warangal</p>
+                    <p class="text-lg italic text-gray-700 p-4">
+                        <span class="text-5xl font-bold text-green-900">“</span>
+                        Mohan’s Honey has a smooth texture and a natural sweetness that works well in my tea.
+                    </p>
+                </div>  
+                <div class="w-[2px] h-24 bg-yellow-500"></div>
+                <div class="w-1/4 flex flex-col h-full justify-start">
+                    <p class="text-yellow-500">⭐⭐⭐</p>
+                    <p class="mt-auto mb-auto font-bold text-blue-800">Very Good Quality</p>
+                </div>         
+            </div>    
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const container = document.getElementById("reviews-container");
+            let scrollAmount = 0;
+            const scrollStep = 350; // Width of one review card
+            const scrollSpeed = 2000; // 6 seconds
+    
+            function autoScroll() {
+                if (scrollAmount + container.clientWidth >= container.scrollWidth) {
+                    container.scrollTo({ left: 0, behavior: "smooth" });
+                    scrollAmount = 0;
+                } else {
+                    scrollAmount += scrollStep;
+                    container.scrollTo({ left: scrollAmount, behavior: "smooth" });
+                }
+            }
+    
+            setInterval(autoScroll, scrollSpeed);
+        });
+    </script>
+
+    <style>
+            /* Hide scrollbar for Webkit browsers (Chrome, Safari) */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide scrollbar for Firefox */
+        .scrollbar-hide {
+            scrollbar-width: none;
+        }
+
+    </style>
+    
+
+<!-- Footer -->
+    <footer>
+        <div class="py-10 bg-gradient-to-b from-[#ffcc33] to-[#ff9900] p-5 text-white">
+            <!-- About Us Section -->
+            <div class="flex flex-row gap-2">
+                <div class="md:w-1/4 footer-section">
+                    <h3 class="text-black text-2xl py-2">About Us</h3>
+                    <p>Discover the finest organic honey, ethically sourced from trusted beekeepers across the nation. Experience purity and the richness of nature in every drop.</p>
+                    <a href="/about" class="text-[#5d4037] font-semibold">Learn More</a>
+                </div>
+
+                <!-- Quick Links Section -->
+                <div class="md:w-1/4 footer-section">
+                    <h3 class="text-black text-2xl py-2">Quick Links</h3>
+                    <ul class="space-y-1">
+                        <li><a href="/home" class="text-[#3e2723] hover:text-[#ffcc33]">Home</a></li>
+                        <li><a href="/shop" class="text-[#3e2723] hover:text-[#ffcc33]">Shop All Honeys</a></li>
+                        <li><a href="/story" class="text-[#3e2723] hover:text-[#ffcc33]">Our Story</a></li>
+                        <li><a href="/blog" class="text-[#3e2723] hover:text-[#ffcc33]">Blog</a></li>
+                        <li><a href="/contact" class="text-[#3e2723] hover:text-[#ffcc33]">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Support Section -->
+                <div class="md:w-1/4 footer-section">
+                    <h3 class="text-black text-2xl py-2">Customer Support</h3>
+                    <ul class="space-y-1">
+                        <li><a href="/faqs" class="text-[#3e2723] hover:text-[#ffcc33]">FAQs</a></li>
+                        <li><a href="/shipping" class="text-[#3e2723] hover:text-[#ffcc33]">Shipping & Returns</a></li>
+                        <li><a href="/privacy" class="text-[#3e2723] hover:text-[#ffcc33]">Privacy Policy</a></li>
+                        <li><a href="/terms" class="text-[#3e2723] hover:text-[#ffcc33]">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Section -->
+                <div class="md:w-1/4 footer-section">
+                    <h3 class="text-black text-2xl py-2">Stay Updated</h3>
+                    <form class="newsletter flex gap-2">
+                        <input type="email" placeholder="Enter your email" required class="p-1 rounded-md border-none focus:ring-2 focus:ring-[#ff9800] text-black">
+                        <button type="submit" class="bg-blue-300 text-black px-2 py-1 rounded-lg hover:bg-white">Subscribe</button>
+                    </form>
+                    <p class="text-[#3e2723] mt-2">Sign up for exclusive deals, health tips, and delicious recipes!</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com" class="text-2xl text-[#3e2723] hover:text-[#ffcc33]" aria-label="Facebook">&#x1F4F1;</a>
+                        <a href="https://instagram.com" class="text-2xl text-[#3e2723] hover:text-[#ffcc33]" aria-label="Instagram">&#x1F4F2;</a>
+                        <a href="https://twitter.com" class="text-2xl text-[#3e2723] hover:text-[#ffcc33]" aria-label="Twitter">&#x1F426;</a>
+                        <a href="https://pinterest.com" class="text-2xl text-[#3e2723] hover:text-[#ffcc33]" aria-label="Pinterest">&#x1F4E8;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom text-center text-black mt-5">
+                <p>&copy; 2025 Your Honey Shop Name. Crafted with care for nature lovers. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Support</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body class="bg-gradient-to-r from-yellow-200 to-orange-400">
+    <!-- Header -->
+    <header class="text-[#3e2723] py-6 text-center text-2xl font-bold">
+        Customer Support
+    </header>
+
+    <!-- Main Content -->
+    <div class="max-w-6xl mx-auto px-6 py-10">
+
+       <!-- FAQs Section -->
+        <section class="mb-10">
+            <h2 class="text-3xl font-semibold mb-4 flex items-center text-[#3e2723]">
+                <svg class="w-8 h-8 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm1.07-7.75c-.9.55-1.07 1.45-1.07 1.75h-2v-.5c0-1.1.9-2 2-2 .55 0 1.2-.45 1.2-1.2 0-.72-.62-1.3-1.45-1.3-.86 0-1.45.64-1.45 1.45H9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1 0 1.11-.59 2.11-1.63 2.75z"/>
+                </svg>
+                FAQs
+            </h2>
+            <div id="faq-container" class="space-y-4"></div>
+        </section>
+
+        <script>
+            const faqs = [
+                { question: "Do you offer international shipping?", answer: "Currently, we only ship within the country. International shipping is coming soon!" },
+                { question: "What payment methods do you accept?", answer: "We accept credit/debit cards, UPI, net banking, and wallets." },
+                { question: "How long does shipping take?", answer: "Orders are shipped within 2-3 business days and delivered in 5-7 days." },
+                { question: "Can I cancel my order?", answer: "Yes, orders can be canceled within 24 hours of placing them." },
+                { question: "Do you offer gift wrapping?", answer: "Yes! We offer gift wrapping at an additional charge." }
+            ];
+
+            const faqContainer = document.getElementById("faq-container");
+
+            faqs.forEach((faq, index) => {
+                const faqItem = document.createElement("div");
+                faqItem.className = "bg-white shadow-md p-4 rounded-lg";
+
+                faqItem.innerHTML = `
+                    <button class="w-full text-left font-semibold text-lg flex justify-between items-center toggle-btn">
+                        ${faq.question}
+                        <span class="text-xl transition-transform transform rotate-0" id="icon-${index}">+</span>
+                    </button>
+                    <p class="hidden text-gray-700 mt-2">${faq.answer}</p>
+                `;
+
+                faqContainer.appendChild(faqItem);
+            });
+
+            document.querySelectorAll('.toggle-btn').forEach((button, index) => {
+                button.addEventListener('click', () => {
+                    const answer = button.nextElementSibling;
+                    const icon = document.getElementById(`icon-${index}`);
+
+                    answer.classList.toggle('hidden');
+                    icon.classList.toggle('rotate-45');
+                });
+            });
+        </script>
+
+       <!-- Shipping & Returns -->
+        <section class="mb-10">
+            <h2 class="text-3xl font-semibold mb-4 flex items-center text-[#3e2723]">
+                <svg class="w-8 h-8 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 12l18-9v18l-18-9zm15.5 0l-13 6.5v-13l13 6.5z"/>
+                </svg>
+                Shipping & Returns
+            </h2>
+
+            <div id="shipping-container" class="bg-white shadow-md p-6 rounded-lg space-y-4"></div>
+        </section>
+
+        <script>
+        const shippingInfo = [
+            {
+                title: "📦 Processing & Shipping Time",
+                details: [
+                    "Orders are processed within <strong>2-3 business days</strong>.",
+                    "Standard delivery takes <strong>5-7 business days</strong>.",
+                    "Express shipping is available at an additional charge.",
+                    "International shipping may take <strong>10-15 business days</strong> depending on the destination."
+                ]
+            },
+            {
+                title: "🚚 Lost or Delayed Shipments",
+                details: [
+                    "If your package is delayed beyond the estimated timeframe, please <strong>contact support</strong>.",
+                    "For lost shipments, a replacement or refund will be issued after <strong>investigation with the carrier</strong>.",
+                    "Ensure your shipping address is correct, as we are not responsible for incorrect addresses."
+                ]
+            },
+            {
+                title: "🔄 Return Policy",
+                details: [
+                    "Returns can be requested within <strong>7 days of delivery</strong>.",
+                    "Items must be <strong>unused</strong> and in their <strong>original packaging</strong>.",
+                    "Refunds are processed within <strong>5-7 business days</strong> after return approval.",
+                    "Return shipping costs are the responsibility of the customer unless the item is defective."
+                ]
+            },
+            {
+                title: "🔁 Exchange Policy",
+                details: [
+                    "Exchanges are allowed for <strong>defective</strong> or <strong>incorrect items</strong>.",
+                    "Contact support within <strong>48 hours</strong> of delivery to request an exchange.",
+                    "If the replacement item is unavailable, we will issue a refund."
+                ]
+            },
+            {
+                title: "📧 How to Initiate a Return?",
+                details: [
+                    'To initiate a return, contact our support team at <a href="mailto:support@mohanshoney.com" class="text-blue-600">support@mohanshoney.com</a>.',
+                    "Include your <strong>order details</strong> and reason for return in the email.",
+                    "You will receive return instructions along with the return shipping address."
+                ]
+            }
+        ];
+
+        const shippingContainer = document.getElementById("shipping-container");
+
+        shippingInfo.forEach((section, index) => {
+            const sectionDiv = document.createElement("div");
+            sectionDiv.className = "border-b pb-2";
+
+            sectionDiv.innerHTML = `
+                <button class="w-full text-left font-semibold text-lg flex justify-between items-center toggle-btn py-2" aria-expanded="false" id="button-${index}">
+                    ${section.title}
+                    <span class="text-xl transition-transform transform font-bold" id="icon-${index}">+</span>
+                </button>
+                <div class="hidden text-gray-700 mt-2 transition-all duration-300 ease-in-out overflow-hidden max-h-0" id="content-${index}">
+                    <ul class="list-disc pl-5">
+                        ${section.details.map(detail => `<li>${detail}</li>`).join("")}
+                    </ul>
+                </div>
+            `;
+
+            shippingContainer.appendChild(sectionDiv);
+
+            // Toggle functionality
+            const toggleButton = sectionDiv.querySelector(".toggle-btn");
+            const content = document.getElementById(`content-${index}`);
+            const icon = document.getElementById(`icon-${index}`);
+
+            toggleButton.addEventListener("click", () => {
+                const isExpanded = content.classList.contains("hidden");
+
+                // Close all other sections before opening the selected one
+                document.querySelectorAll(".toggle-btn").forEach((btn, i) => {
+                    document.getElementById(`content-${i}`).classList.add("hidden");
+                    document.getElementById(`content-${i}`).style.maxHeight = "0px";
+                    document.getElementById(`icon-${i}`).textContent = "+";
+                    btn.setAttribute("aria-expanded", "false");
+                });
+
+                // Expand the clicked section
+                if (isExpanded) {
+                    content.classList.remove("hidden");
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.textContent = "-";
+                    toggleButton.setAttribute("aria-expanded", "true");
+                }
+            });
+        });
+        </script>
+
+        <!-- Privacy Policy -->
+        <section class="mb-10">
+            <h2 class="text-3xl font-semibold mb-4 flex items-center text-[#3e2723]">
+                <svg class="w-8 h-8 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1l9 4v6c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4z"/>
+                </svg>
+                Privacy Policy
+            </h2>
+
+            <div id="privacy-container" class="bg-white shadow-md p-6 rounded-lg space-y-4"></div>
+        </section>
+
+        <script>
+        const privacyPolicy = [
+            {
+                title: "🔍 Information We Collect",
+                details: [
+                    "Personal details such as <strong>name, email, phone number, and shipping address</strong> for order processing.",
+                    "Payment details (processed securely through third-party payment gateways, and we do not store credit card details).",
+                    "Browsing data, such as <strong>cookies</strong>, to improve user experience and provide personalized recommendations."
+                ]
+            },
+            {
+                title: "📌 How We Use Your Data",
+                details: [
+                    "To <strong>process and deliver orders</strong> efficiently.",
+                    "To communicate order updates and <strong>promotional offers</strong> (only if subscribed).",
+                    "To improve our <strong>website functionality and customer experience</strong>."
+                ]
+            },
+            {
+                title: "🔗 Third-Party Sharing",
+                details: [
+                    "We do <strong>not sell or rent</strong> your personal data to third parties.",
+                    "Your information may be shared with <strong>trusted partners</strong> for order fulfillment and payment processing.",
+                    "Legal obligations may require us to disclose your data when necessary."
+                ]
+            },
+            {
+                title: "🍪 Cookies & Tracking",
+                details: [
+                    "We use <strong>cookies</strong> to enhance your browsing experience.",
+                    "Cookies help us analyze website traffic and personalize content.",
+                    "You can <strong>disable cookies</strong> in your browser settings if preferred."
+                ]
+            },
+            {
+                title: "🔒 Data Security",
+                details: [
+                    "We implement <strong>industry-standard security measures</strong> to protect your data from unauthorized access or misuse.",
+                    "All transactions are encrypted using <strong>SSL (Secure Socket Layer) technology</strong>."
+                ]
+            },
+            {
+                title: "✅ Your Rights",
+                details: [
+                    "You can request <strong>access, correction, or deletion</strong> of your personal data at any time.",
+                    'You can <strong>opt out</strong> of marketing communications by clicking the "unsubscribe" link in our emails.'
+                ]
+            },
+            {
+                title: "🔄 Policy Updates",
+                details: [
+                    "We may update this privacy policy periodically to reflect changes in our practices.",
+                    "Significant updates will be communicated via email or a website notification."
+                ]
+            }
+        ];
+
+        const privacyContainer = document.getElementById("privacy-container");
+
+        privacyPolicy.forEach((section, index) => {
+            const sectionDiv = document.createElement("div");
+            sectionDiv.className = "border-b pb-2";
+
+            sectionDiv.innerHTML = `
+                <button class="w-full text-left font-semibold text-lg flex justify-between items-center toggle-btn py-2" aria-expanded="false" id="button-${index}">
+                    ${section.title}
+                    <span class="text-xl transition-transform transform font-bold" id="icon-${index}">+</span>
+                </button>
+                <div class="hidden text-gray-700 mt-2 transition-all duration-300 ease-in-out overflow-hidden max-h-0" id="content-${index}">
+                    <ul class="list-disc pl-5">
+                        ${section.details.map(detail => `<li>${detail}</li>`).join("")}
+                    </ul>
+                </div>
+            `;
+
+            privacyContainer.appendChild(sectionDiv);
+
+            // Toggle functionality
+            const toggleButton = sectionDiv.querySelector(".toggle-btn");
+            const content = document.getElementById(`content-${index}`);
+            const icon = document.getElementById(`icon-${index}`);
+
+            toggleButton.addEventListener("click", () => {
+                const isExpanded = content.classList.contains("hidden");
+
+                // Close all other sections before opening the selected one
+                document.querySelectorAll(".toggle-btn").forEach((btn, i) => {
+                    document.getElementById(`content-${i}`).classList.add("hidden");
+                    document.getElementById(`content-${i}`).style.maxHeight = "0px";
+                    document.getElementById(`icon-${i}`).textContent = "+";
+                    btn.setAttribute("aria-expanded", "false");
+                });
+
+                // Expand the clicked section
+                if (isExpanded) {
+                    content.classList.remove("hidden");
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.textContent = "-";
+                    toggleButton.setAttribute("aria-expanded", "true");
+                }
+            });
+        });
+        </script>
+
+        <!-- Terms & Conditions -->
+        <section class="mb-10">
+            <h2 class="text-3xl font-semibold mb-4 flex items-center text-[#3e2723]">
+                <svg class="w-8 h-8 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 2v15c0 1.1.9 2 2 2h9v2H9c-2.21 0-4-1.79-4-4V2h2zm9 7h-5V7h5v2zm-5 2h5v2h-5v-2zm7-11H11c-1.1 0-2 .9-2 2v18l4-4h5c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                </svg>
+                Terms & Conditions
+            </h2>
+
+            <div id="terms-container" class="bg-white shadow-md p-6 rounded-lg space-y-4"></div>
+        </section>
+        
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const termsInfo = [
+                    { title: "📜 General Terms", details: [
+                        "You must be at least <strong>18 years old</strong> or have parental consent to use our services.",
+                        "We reserve the right to modify our terms at any time. Continued use of the website constitutes agreement to the updated terms."
+                    ]},
+                    { title: "💳 Order & Payment Policy", details: [
+                        "Orders are processed upon <strong>successful payment</strong> and confirmation.",
+                        "We accept various payment methods, including <strong>credit/debit cards, UPI, net banking, and wallets</strong>.",
+                        "Prices and availability of products are subject to change without prior notice."
+                    ]},
+                    { title: "🚚 Shipping & Delivery", details: [
+                        "We aim to process orders within <strong>2-3 business days</strong>.",
+                        "Estimated delivery time is <strong>5-7 business days</strong>, but delays may occur due to unforeseen circumstances.",
+                        "We are not responsible for delivery issues caused by <strong>incorrect shipping details</strong> provided by the customer."
+                    ]},
+                    { title: "🔄 Returns & Refunds", details: [
+                        "Returns are accepted within <strong>7 days of delivery</strong>.",
+                        "Products must be in <strong>original condition, unused, and in original packaging</strong>.",
+                        "Refunds are processed within <strong>5-7 business days</strong> upon approval of the return request."
+                    ]},
+                    { title: "🔐 Privacy & Data Protection", details: [
+                        'Your personal data is collected and stored securely, in accordance with our <a href="#privacy-policy" class="text-blue-600">Privacy Policy</a>.',
+                        "We do not sell or share your personal information with third parties."
+                    ]},
+                    { title: "⚖️ Liability & Disclaimers", details: [
+                        "We do our best to provide <strong>accurate product information</strong>, but we are not responsible for any unintended errors or misprints.",
+                        "We shall not be liable for any <strong>indirect, incidental, or consequential damages</strong> arising from the use of our products or services."
+                    ]},           
+            ];
+
+                const termsContainer = document.getElementById("terms-container");
+
+                termsInfo.forEach((section, index) => {
+                    const sectionDiv = document.createElement("div");
+                    sectionDiv.className = "border-b pb-2";
+
+                    sectionDiv.innerHTML = `
+                        <button class="w-full text-left font-semibold text-lg flex justify-between items-center toggle-btn py-2" 
+                            aria-expanded="false" aria-controls="terms-content-${index}">
+                            ${section.title}
+                            <span class="text-xl transition-transform transform" id="icon-${index}">+</span>
+                        </button>
+                        <div class="hidden text-gray-700 mt-2" id="terms-content-${index}">
+                            <ul class="list-disc pl-5">
+                                ${section.details.map(detail => `<li>${detail}</li>`).join("")}
+                            </ul>
+                        </div>
+                    `;
+
+                    termsContainer.appendChild(sectionDiv);
+
+                    // Toggle functionality
+                    const toggleButton = sectionDiv.querySelector(".toggle-btn");
+                    const content = sectionDiv.querySelector(`#terms-content-${index}`);
+                    const icon = sectionDiv.querySelector(`#icon-${index}`);
+
+                    toggleButton.addEventListener("click", () => {
+                        const isOpen = content.classList.contains("hidden");
+                        content.classList.toggle("hidden");
+                        toggleButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+                        icon.textContent = isOpen ? "−" : "+";
+                    });
+                });
+            });
+        </script>
+
+        <!-- Contact Us -->
+        <section class="mb-10">
+            <h2 class="text-3xl font-semibold mb-4 text-[#3e2723] flex items-center">
+                <svg class="w-8 h-8 mr-2 text-[#3e2723]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21 8V7l-9-4-9 4v1l9 4 9-4zM3 10.4V17h18v-6.6l-9 4.2-9-4.2z"/>
+                </svg>
+                Contact Us
+            </h2>
+            <div class="bg-white shadow-md p-6 rounded-lg text-gray-700">
+                <p class="p-1">
+                    If you have any further questions, feel free to reach out to us at:
+                </p>
+                
+                <ul class="mt-4 space-y-2 text-gray-700">
+                    <li class="flex items-center">
+                        <i class="fas fa-envelope text-[#3e2723] mr-2"></i>
+                        <span>Email: <a href="mailto:contact@example.com" class="text-blue-600 hover:underline">contact@example.com</a></span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-phone text-[#3e2723] mr-2"></i>
+                        <span>Phone: +91 94410 42597</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-map-marker-alt text-[#3e2723] mr-2"></i>
+                        <span>Address: Near Railway Gate, Chaparai Road, Araku</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html> 
